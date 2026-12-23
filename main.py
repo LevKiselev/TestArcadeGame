@@ -21,9 +21,9 @@ LADDER_CLIMB_SPEED = 200  # скорость движения по лестни�
 COIN_SCORE = 10
 
 
-class GameView(arcade.Window):
+class GameView(arcade.View):
     def __init__(self):
-        super().__init__(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, resizable=True)
+        super().__init__()
         self.background_color = arcade.color.SKY_BLUE
         self.scene = None
         self.player = None
@@ -249,8 +249,10 @@ class GameView(arcade.Window):
         self.camera.view_data.position = arcade.camera.grips.constrain_xy(self.camera.view_data, self.camera_bounds)
 
 def main():
-    window = GameView()
-    window.setup()
+    window = arcade.Window(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, resizable=True)
+    game_view = GameView()
+    game_view.setup()
+    window.show_view(game_view)
     arcade.run()
 
 
