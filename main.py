@@ -1,5 +1,5 @@
 import arcade
-from player import Player, Gold
+from player import Player, Gold, PlayerState
 
 
 SCREEN_WIDTH = 1280
@@ -103,6 +103,7 @@ class GameView(arcade.Window):
             collision_type="wall",
             body_type=arcade.PymunkPhysicsEngine.STATIC,
         )
+
         # движущиеся платформы, двигать надо в on_update
         self.physics_engine.add_sprite_list(
             self.scene["platforms"],
@@ -121,14 +122,10 @@ class GameView(arcade.Window):
                 body_type=arcade.PymunkPhysicsEngine.DYNAMIC,
             )
 
-        # === ЗАМЕНА СПРАЙТОВ МОНЕТ ===
-        # Получаем список спрайтов монет из сцены
+        # оживляем монеты
         coin_sprites = self.scene.get_sprite_list("coins")
-
-        # Создаём новый список для наших монет
         new_coins = arcade.SpriteList()
 
-        # Проходим по всем спрайтам монет из карты
         for old_coin in coin_sprites:
             # Создаём новую монету в той же позиции
             new_coin = Gold(old_coin.center_x, old_coin.center_y)
@@ -188,14 +185,21 @@ class GameView(arcade.Window):
         on_ground = self.physics_engine.is_on_ground(self.player)
         direction = -1.0 if self.left_pressed else (1.0 if self.right_pressed else 0.0)
 
-        if direction != 0:
+        on_ladder = bool(arcade.check_for_collision_with_list(self.player, self.scene["ladders"]))
+
+        if on_ladder and (self.up_pressed or self.down_pressed):
+            self.player.set_state(PlayerState.CLIMB)
+        elif direction != 0:
             self.player.is_walking = True
+            self.player.set_state(PlayerState.WALK)
+
             # Поворачиваем спрайт в направлении движения
             if direction < 0:  # влево
                 self.player.scale_x = -abs(self.player.scale_x)
             else:  # вправо
                 self.player.scale_x = abs(self.player.scale_x)
         else:
+            self.player.set_state(PlayerState.IDLE)
             self.player.is_walking = False
 
         if on_ground:
@@ -209,7 +213,6 @@ class GameView(arcade.Window):
                 self.physics_engine.apply_force(self.player, (direction * MOVE_FORCE_AIR, 0))
             self.physics_engine.set_friction(self.player, 0.0)
 
-        on_ladder = bool(arcade.check_for_collision_with_list(self.player, self.scene["ladders"]))
         if on_ladder:
             self.player.pymunk.gravity = None  # гравитация выключена
             vy = 0
