@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="70" tileheight="70" infinite="0" nextlayerid="9" nextobjectid="4">
- <tileset firstgid="1" source="../20_Arcade6/sample05.tsx"/>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="70" tileheight="70" infinite="0" nextlayerid="9" nextobjectid="4">
+ <tileset firstgid="1" source="tiles_spritesheet.tsx"/>
  <layer id="1" name="walls" width="30" height="20">
   <data encoding="base64" compression="zlib">
    eJxjYBgFo2AUjIJRMApGAaWgEYgzoGwQnUlAvSBtnYPTTkrs7aeBvf1EmEuJvRkDhAHzkBCN
