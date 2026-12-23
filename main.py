@@ -1,5 +1,10 @@
 import arcade
-from player import Player
+from player import Player, Gold
+
+
+SCREEN_WIDTH = 1280
+SCREEN_HEIGHT = 720
+SCREEN_TITLE = "Tiled + Pymunk test"
 
 TILE_SCALING = 1
 GRAVITY = 1800            # пикс/с² — в Pymunk это нормальные величины, не «0.5 за кадр»
@@ -18,7 +23,7 @@ COIN_SCORE = 10
 
 class GameView(arcade.Window):
     def __init__(self):
-        super().__init__(1280, 720, "Tiled + Pymunk", resizable=True)
+        super().__init__(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, resizable=True)
         self.background_color = arcade.color.SKY_BLUE
         self.scene = None
         self.player = None
@@ -116,6 +121,23 @@ class GameView(arcade.Window):
                 body_type=arcade.PymunkPhysicsEngine.DYNAMIC,
             )
 
+        # === ЗАМЕНА СПРАЙТОВ МОНЕТ ===
+        # Получаем список спрайтов монет из сцены
+        coin_sprites = self.scene.get_sprite_list("coins")
+
+        # Создаём новый список для наших монет
+        new_coins = arcade.SpriteList()
+
+        # Проходим по всем спрайтам монет из карты
+        for old_coin in coin_sprites:
+            # Создаём новую монету в той же позиции
+            new_coin = Gold(old_coin.center_x, old_coin.center_y)
+            new_coins.append(new_coin)
+
+        # Заменяем старый список монет в сцене на новый
+        self.scene.remove_sprite_list_by_name("coins")
+        self.scene.add_sprite_list("coins", sprite_list=new_coins)
+
         self.score = 0
 
     def on_draw(self):
@@ -211,7 +233,7 @@ class GameView(arcade.Window):
             self.on_ladder_prev = False
 
         self.physics_engine.step()
-        self.player.update_animation(delta_time)
+        self.scene.update_animation(delta_time)
 
         # --- Сбор монет ---
         for coin in arcade.check_for_collision_with_list(self.player, self.scene["coins"]):
