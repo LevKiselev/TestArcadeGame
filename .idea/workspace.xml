@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="Class Gold add">
-      <change afterPath="$PROJECT_DIR$/tiles_spritesheet.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/map.tmx" beforeDir="false" afterPath="$PROJECT_DIR$/map.tmx" afterDir="false" />
+    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="View add">
+      <change afterPath="$PROJECT_DIR$/start_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,12 +27,12 @@
     &quot;assignee&quot;: &quot;LevKiselev&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/LevKiselev/TestArcadeGame.git&quot;,
-    &quot;accountId&quot;: &quot;9b602183-846a-4609-9259-0661e06bd371&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/LevKiselev/TestArcadeGame.git",
+    "accountId": "6a287ddb-c9a2-4b40-a012-a97f920c7d70"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
@@ -99,7 +100,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1798017870459</updated>
-      <workItem from="1798047079435" duration="1547000" />
+      <workItem from="1798047079435" duration="6991000" />
     </task>
     <task id="LOCAL-00001" summary="Start">
       <option name="closed" value="true" />
@@ -133,7 +134,31 @@
       <option name="project" value="LOCAL" />
       <updated>1798034123398</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Map file fix">
+      <option name="closed" value="true" />
+      <created>1798048698945</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1798048698945</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Map file fix">
+      <option name="closed" value="true" />
+      <created>1798048798229</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1798048798229</updated>
+    </task>
+    <task id="LOCAL-00007" summary="View add">
+      <option name="closed" value="true" />
+      <created>1798049489090</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1798049489090</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -167,9 +192,11 @@
     <MESSAGE value="ladders slide problem fix from qwen" />
     <MESSAGE value="Class Player add" />
     <MESSAGE value="Class Gold add" />
-    <option name="LAST_COMMIT_MESSAGE" value="Class Gold add" />
+    <MESSAGE value="Map file fix" />
+    <MESSAGE value="View add" />
+    <option name="LAST_COMMIT_MESSAGE" value="View add" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/TestArcadeGame$main.coverage" NAME="main Coverage Results" MODIFIED="1798048535020" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="D:\Python_code\TestArcadeGame" />
+    <SUITE FILE_PATH="coverage/TestArcadeGame$main.coverage" NAME="main Coverage Results" MODIFIED="1798054768217" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="D:\Python_code\TestArcadeGame" />
   </component>
 </project>

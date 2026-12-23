@@ -1,20 +1,21 @@
 import arcade
+from pyglet.graphics import Batch
 from sprites import Player, Gold, PlayerState
-
+from start_view import StartView
 
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 SCREEN_TITLE = "Tiled + Pymunk test"
 
 TILE_SCALING = 1
-GRAVITY = 1800            # пикс/с² — в Pymunk это нормальные величины, не «0.5 за кадр»
-DAMPING = 1.0             # 1.0 = без потери скорости; меньше — мир «вязнет»
+GRAVITY = 1800  # пикс/с² — в Pymunk это нормальные величины, не «0.5 за кадр»
+DAMPING = 1.0  # 1.0 = без потери скорости; меньше — мир «вязнет»
 
 PLAYER_MASS = 2.0
 PLAYER_FRICTION = 0.9
-MOVE_FORCE_GROUND = 1500  # сила движения по земле
-MOVE_FORCE_AIR = 900      # в воздухе слабее — иначе управление «якобы липнет»
-JUMP_IMPULSE = 1800       # Δv = импульс / масса = 900 пикс/с вверх
+MOVE_FORCE_GROUND = 1800  # сила движения по земле
+MOVE_FORCE_AIR = 900  # в воздухе слабее — иначе управление «якобы липнет»
+JUMP_IMPULSE = 1500  # Δv = импульс / масса = 900 пикс/с вверх
 MAX_H_VEL = 400
 MAX_V_VEL = 2000
 LADDER_CLIMB_SPEED = 200  # скорость движения по лестнице
@@ -36,8 +37,13 @@ class GameView(arcade.View):
         self.up_pressed = False
         self.down_pressed = False
         self.on_ladder_prev = False
+        self.batch = Batch()
 
     def setup(self, map_name="map.tmx"):
+
+        self.score_text = arcade.Text(f"Счет: {self.score}", 100, 20,
+                                      arcade.color.WHITE, font_size=20, anchor_x="center", batch=self.batch)
+
         tile_map = arcade.load_tilemap(map_name, scaling=TILE_SCALING)
         self.scene = arcade.Scene.from_tilemap(tile_map)
 
@@ -137,12 +143,16 @@ class GameView(arcade.View):
 
         self.score = 0
 
+    def draw_menu(self):
+        arcade.draw_rect_filled(arcade.rect.LBWH(0, 0, SCREEN_WIDTH, 50), (100, 0, 255, 50))
+        self.batch.draw()
+
     def on_draw(self):
         self.clear()
         with self.camera.activate():
             self.scene.draw()
         with self.camera_gui.activate():
-            arcade.draw_text(f"Монеты: {self.score}", 10, 10, arcade.color.WHITE, 18)
+            self.draw_menu()
 
     def on_key_press(self, key, modifiers):
         if key == arcade.key.LEFT:
@@ -242,17 +252,22 @@ class GameView(arcade.View):
         for coin in arcade.check_for_collision_with_list(self.player, self.scene["coins"]):
             coin.remove_from_sprite_lists()
             self.score += COIN_SCORE
+        self.score_text.text = f"Счет: {self.score}"
 
         # --- Камера ---
         self.camera.position = arcade.math.lerp_2d(
-            self.camera.position, (self.player.center_x, self.player.center_y),0.1)
+            self.camera.position, (self.player.center_x, self.player.center_y), 0.1)
         self.camera.view_data.position = arcade.camera.grips.constrain_xy(self.camera.view_data, self.camera_bounds)
+
+
+
 
 def main():
     window = arcade.Window(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, resizable=True)
-    game_view = GameView()
-    game_view.setup()
-    window.show_view(game_view)
+    game = GameView()
+    game.setup()
+    start = StartView(game)
+    window.show_view(start)
     arcade.run()
 
 
