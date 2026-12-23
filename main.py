@@ -1,5 +1,5 @@
-
 import arcade
+from player import Player
 
 TILE_SCALING = 1
 GRAVITY = 1800            # пикс/с² — в Pymunk это нормальные величины, не «0.5 за кадр»
@@ -63,10 +63,7 @@ class GameView(arcade.Window):
         self.camera_bounds = arcade.LRBT(left, right, bottom, top)
 
         # --- игрок ---
-        self.player = arcade.Sprite(
-            ":resources:images/animated_characters/male_person/malePerson_idle.png",
-            scale=0.8,
-        )
+        self.player = Player()
         # спавн из объектного слоя, как раньше
         spawn = tile_map.object_lists.get("Player Spawn", [])
         if spawn:
@@ -109,15 +106,7 @@ class GameView(arcade.Window):
             body_type=arcade.PymunkPhysicsEngine.KINEMATIC,
         )
 
-        # лестницы не физические — только как зоны
-        # self.physics_engine.add_sprite_list(
-        #     self.scene["ladders"],
-        #     collision_type="ladder",
-        #     body_type=arcade.PymunkPhysicsEngine.STATIC,
-        # )
-
-        # ящики — вот они, объекты с гравитацией.
-        # Пусть лежат на слое "boxes" тайловой карты (или создайте в коде)
+        # ящики — объекты с гравитацией
         boxes = self.scene.get_sprite_list("boxes")
         if len(boxes):
             self.physics_engine.add_sprite_list(
@@ -159,9 +148,8 @@ class GameView(arcade.Window):
             self.up_pressed = False
 
     def on_update(self, delta_time):
-
+        # --- Обновление движущихся платформ ---
         for plat in self.platforms:
-            # едем, пока не дошли до границы — там разворачиваемся
             if plat.change_x:
                 if plat.center_x >= plat.boundary_right:
                     plat.direction = -1
@@ -178,29 +166,28 @@ class GameView(arcade.Window):
         on_ground = self.physics_engine.is_on_ground(self.player)
         direction = -1.0 if self.left_pressed else (1.0 if self.right_pressed else 0.0)
 
+        if direction != 0:
+            self.player.is_walking = True
+            # Поворачиваем спрайт в направлении движения
+            if direction < 0:  # влево
+                self.player.scale_x = -abs(self.player.scale_x)
+            else:  # вправо
+                self.player.scale_x = abs(self.player.scale_x)
+        else:
+            self.player.is_walking = False
+
         if on_ground:
             if direction:
-                # едем: убираем трение, чтобы сила движения не боролась с ним
                 self.physics_engine.set_friction(self.player, 0.0)
                 self.physics_engine.apply_force(self.player, (direction * MOVE_FORCE_GROUND, 0))
             else:
-                # стоим: трение работает как тормоз и останавливает игрока
                 self.physics_engine.set_friction(self.player, PLAYER_FRICTION)
         else:
             if direction:
                 self.physics_engine.apply_force(self.player, (direction * MOVE_FORCE_AIR, 0))
             self.physics_engine.set_friction(self.player, 0.0)
 
-        self.physics_engine.step()
-
-        on_ladder = bool(arcade.check_for_collision_with_list(
-            self.player, self.scene["ladders"]
-        ))
-
-        # на лестнице отключаем гравитацию
         on_ladder = bool(arcade.check_for_collision_with_list(self.player, self.scene["ladders"]))
-        body = self.physics_engine.get_physics_object(self.player).body
-        moving_up = body.velocity.y > 0
         if on_ladder:
             self.player.pymunk.gravity = None  # гравитация выключена
             vy = 0
@@ -208,23 +195,33 @@ class GameView(arcade.Window):
                 vy = LADDER_CLIMB_SPEED
             elif self.down_pressed:
                 vy = -LADDER_CLIMB_SPEED
-            vx = body.velocity.x    # сохраняем ходьбу
+            if self.left_pressed:
+                vx = -LADDER_CLIMB_SPEED
+            elif self.right_pressed:
+                vx = LADDER_CLIMB_SPEED
+            else:
+                vx = 0
 
             self.physics_engine.set_velocity(self.player, (vx, vy))
             self.on_ladder_prev = True
+
         elif self.on_ladder_prev:
             # только что сошли с лестницы — возвращаем гравитацию
             self.player.pymunk.gravity = (0, -GRAVITY)
             self.on_ladder_prev = False
 
-        # монеты можно оставить на аркадной проверке — им физика не нужна
+        self.physics_engine.step()
+        self.player.update_animation(delta_time)
+
+        # --- Сбор монет ---
         for coin in arcade.check_for_collision_with_list(self.player, self.scene["coins"]):
             coin.remove_from_sprite_lists()
             self.score += COIN_SCORE
 
-        self.camera.position = arcade.math.lerp_2d(self.camera.position, (self.player.center_x, self.player.center_y), 0.1)
+        # --- Камера ---
+        self.camera.position = arcade.math.lerp_2d(
+            self.camera.position, (self.player.center_x, self.player.center_y),0.1)
         self.camera.view_data.position = arcade.camera.grips.constrain_xy(self.camera.view_data, self.camera_bounds)
-
 
 def main():
     window = GameView()
