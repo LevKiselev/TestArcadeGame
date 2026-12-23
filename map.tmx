@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="70" tileheight="70" infinite="0" nextlayerid="9" nextobjectid="4">
+ <tileset firstgid="1" source="../20_Arcade6/sample05.tsx"/>
+ <layer id="1" name="walls" width="30" height="20">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMApGAaWgEYgzoGwQnUlAvSBtnYPTTkrs7aeBvf1EmEuJvRkDhAHzkBCN
+  </data>
+ </layer>
+ <layer id="3" name="ladders" width="30" height="20">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMApGAbWAyADZqzBq76ACAJsAAHU=
+  </data>
+ </layer>
+ <layer id="6" name="coins" width="30" height="20">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMAqGD0jEwR4FQwNQEmeDKb4BcNYBhQ==
+  </data>
+ </layer>
+ <layer id="8" name="boxes" width="30" height="20">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMAqGL2gdaAfQANDKT8MxrAYKAADYhgGQ
+  </data>
+ </layer>
+ <objectgroup id="5" name="platforms">
+  <object id="1" gid="125" x="552.448" y="1050.38" width="70" height="70">
+   <properties>
+    <property name="boundary_left" type="float" value="100"/>
+    <property name="boundary_right" type="float" value="1100"/>
+    <property name="change_x" type="float" value="100"/>
+   </properties>
+  </object>
+  <object id="3" gid="125" x="281.513" y="895.918" width="70" height="70">
+   <properties>
+    <property name="boundary_bottom" type="float" value="100"/>
+    <property name="boundary_top" type="float" value="600"/>
+    <property name="change_y" type="float" value="100"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="7" name="Player Spawn">
+  <object id="2" x="174.715" y="1288.84">
+   <point/>
+  </object>
+ </objectgroup>
+</map>

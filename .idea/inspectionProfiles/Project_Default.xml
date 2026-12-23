@@ -1,0 +1,64 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="altgraph" />
+          <option value="arcade" />
+          <option value="attrs" />
+          <option value="branca" />
+          <option value="certifi" />
+          <option value="cffi" />
+          <option value="charset-normalizer" />
+          <option value="click" />
+          <option value="docx" />
+          <option value="Flask-WTF" />
+          <option value="folium" />
+          <option value="greenlet" />
+          <option value="humanize" />
+          <option value="idna" />
+          <option value="Jinja2" />
+          <option value="jsonify" />
+          <option value="lxml" />
+          <option value="MarkupSafe" />
+          <option value="numpy" />
+          <option value="packaging" />
+          <option value="pefile" />
+          <option value="pillow" />
+          <option value="pycparser" />
+          <option value="pygame" />
+          <option value="pyglet" />
+          <option value="pyinstaller" />
+          <option value="pyinstaller-hooks-contrib" />
+          <option value="PyQt6" />
+          <option value="PyQt6-Qt6" />
+          <option value="PyQt6_sip" />
+          <option value="pyqtgraph" />
+          <option value="pywin32-ctypes" />
+          <option value="requests" />
+          <option value="schedule" />
+          <option value="typing_extensions" />
+          <option value="tzdata" />
+          <option value="urllib3" />
+          <option value="Werkzeug" />
+          <option value="WTForms" />
+          <option value="xyzservices" />
+          <option value="asgiref" />
+          <option value="blinker" />
+          <option value="colorama" />
+          <option value="Django" />
+          <option value="Flask" />
+          <option value="Flask-Login" />
+          <option value="Flask-SQLAlchemy" />
+          <option value="itsdangerous" />
+          <option value="psycopg2-binary" />
+          <option value="pymunk" />
+          <option value="pytiled_parser" />
+          <option value="SQLAlchemy" />
+          <option value="sqlparse" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
