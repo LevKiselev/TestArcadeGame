@@ -1,5 +1,5 @@
 import arcade
-from player import Player, Gold, PlayerState
+from sprites import Player, Gold, PlayerState
 
 
 SCREEN_WIDTH = 1280

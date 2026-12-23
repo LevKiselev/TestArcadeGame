@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="Class Player add">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="Class Gold add">
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/player.py" beforeDir="false" afterPath="$PROJECT_DIR$/player.py" afterDir="false" />
     </list>
@@ -93,7 +92,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798030208973</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Class Gold add">
+      <option name="closed" value="true" />
+      <created>1798034123398</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1798034123398</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -126,6 +133,7 @@
     <MESSAGE value="Start" />
     <MESSAGE value="ladders slide problem fix from qwen" />
     <MESSAGE value="Class Player add" />
-    <option name="LAST_COMMIT_MESSAGE" value="Class Player add" />
+    <MESSAGE value="Class Gold add" />
+    <option name="LAST_COMMIT_MESSAGE" value="Class Gold add" />
   </component>
 </project>
