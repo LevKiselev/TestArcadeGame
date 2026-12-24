@@ -21,7 +21,7 @@ MAX_H_VEL = 400
 MAX_V_VEL = 2000
 LADDER_CLIMB_SPEED = 200  # скорость движения по лестнице
 COIN_SCORE = 10
-MAX_LEVEL = 1
+MAX_LEVEL = 2
 
 
 class GameView(arcade.View):
@@ -263,7 +263,7 @@ class GameView(arcade.View):
         # --- Сбор монет ---
         for coin in arcade.check_for_collision_with_list(self.player, self.scene["coins"]):
             coin.remove_from_sprite_lists()
-            self.score += COIN_SCORE
+            self.score += COIN_SCORE * self.level
         self.score_text.text = f"Счет: {self.score}"
         if not self.scene["coins"]:
             self.door.visible = True
@@ -281,8 +281,8 @@ class GameView(arcade.View):
         self.level += 1
         if self.level > MAX_LEVEL:
             self.window.show_view(FinishView(self))
-
-        self.setup()
+        else:
+            self.setup()
 
 
 def main():

@@ -3,17 +3,17 @@
  <tileset firstgid="1" source="../../20_Arcade6/sample05.tsx"/>
  <layer id="1" name="walls" width="30" height="20">
   <data encoding="base64" compression="zlib">
-   eJxjYBgFwxkYDZCdo/aO2jtq76i9o/bit7cBjxwp5pACGgjYS4x55IQZpfYaEakOm70ZA4QB5LIWBw==
+   eJxjYBgFwxkYDZCdo/aSBxqBOAYNZ5JhL8wcXHopAcMhnEftpb29jVCa2DQ41P1Ljr0NeORIMYcU0EDAXmLMIyfMKLXXiEh12OzNGCAMAD9+GpE=
   </data>
  </layer>
  <layer id="3" name="ladders" width="30" height="20">
   <data encoding="base64" compression="zlib">
-   eJxjYBgFo2AUjIJRMApGwWAAInTSgw4U6KRnsNhLDwAAzDAAqQ==
+   eJxjYBgFo2AUjIJRMAqoD0QGyF6FIWwvOWFGDXvJMWMo20sPAACuXwEJ
   </data>
  </layer>
  <layer id="6" name="coins" width="30" height="20">
   <data encoding="base64" compression="zlib">
-   eJxjYBgFo2AUjIJRMJAgcQDtpKfd6HZRajcx+nGpocTugYivUTD0AADp9wNq
+   eJxjYBgFo2AU4AOJA+2AUTDswUCksUQ0mh7moKuhlt3kqBnN16OA1gAAzfcELA==
   </data>
  </layer>
  <layer id="8" name="boxes" width="30" height="20">
