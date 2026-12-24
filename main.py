@@ -2,6 +2,7 @@ import arcade
 from pyglet.graphics import Batch
 from sprites import Player, Gold, PlayerState
 from start_view import StartView
+from finish_view import FinishView
 
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
@@ -20,6 +21,7 @@ MAX_H_VEL = 400
 MAX_V_VEL = 2000
 LADDER_CLIMB_SPEED = 200  # скорость движения по лестнице
 COIN_SCORE = 10
+MAX_LEVEL = 1
 
 
 class GameView(arcade.View):
@@ -38,12 +40,16 @@ class GameView(arcade.View):
         self.down_pressed = False
         self.on_ladder_prev = False
         self.batch = Batch()
+        self.level = 1
 
-    def setup(self, map_name="map.tmx"):
+    def setup(self):
 
-        self.score_text = arcade.Text(f"Счет: {self.score}", 100, 20,
+        self.score_text = arcade.Text(f"Счет: {self.score}", 300, 20,
+                                      arcade.color.WHITE, font_size=20, anchor_x="center", batch=self.batch)
+        self.level_text = arcade.Text(f"Уровень: {self.level}", 100, 20,
                                       arcade.color.WHITE, font_size=20, anchor_x="center", batch=self.batch)
 
+        map_name = f"maps/Level_{self.level:02d}.tmx"
         tile_map = arcade.load_tilemap(map_name, scaling=TILE_SCALING)
         self.scene = arcade.Scene.from_tilemap(tile_map)
 
@@ -141,7 +147,13 @@ class GameView(arcade.View):
         self.scene.remove_sprite_list_by_name("coins")
         self.scene.add_sprite_list("coins", sprite_list=new_coins)
 
-        self.score = 0
+        # Выход
+        self.doors = self.scene.get_sprite_list("doors")
+        if self.doors:
+            self.door = self.doors[0]
+            self.door.visible = False  # ← спрятана до сбора монет
+        else:
+            self.door = None
 
     def draw_menu(self):
         arcade.draw_rect_filled(arcade.rect.LBWH(0, 0, SCREEN_WIDTH, 50), (100, 0, 255, 50))
@@ -253,21 +265,31 @@ class GameView(arcade.View):
             coin.remove_from_sprite_lists()
             self.score += COIN_SCORE
         self.score_text.text = f"Счет: {self.score}"
+        if not self.scene["coins"]:
+            self.door.visible = True
 
+        # Переход на следующий уровень
+        if self.door and self.door.visible:
+            if arcade.check_for_collision(self.player, self.door):
+                self.next_level()
         # --- Камера ---
         self.camera.position = arcade.math.lerp_2d(
             self.camera.position, (self.player.center_x, self.player.center_y), 0.1)
         self.camera.view_data.position = arcade.camera.grips.constrain_xy(self.camera.view_data, self.camera_bounds)
 
+    def next_level(self):
+        self.level += 1
+        if self.level > MAX_LEVEL:
+            self.window.show_view(FinishView(self))
 
+        self.setup()
 
 
 def main():
     window = arcade.Window(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, resizable=True)
     game = GameView()
     game.setup()
-    start = StartView(game)
-    window.show_view(start)
+    window.show_view(StartView(game))
     arcade.run()
 
 

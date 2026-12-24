@@ -2,7 +2,9 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="View add">
-      <change afterPath="$PROJECT_DIR$/start_view.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/finish_view.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/maps/level_02.tmx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/TestArcadeGame.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/TestArcadeGame.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -27,12 +29,12 @@
     &quot;assignee&quot;: &quot;LevKiselev&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/LevKiselev/TestArcadeGame.git",
-    "accountId": "6a287ddb-c9a2-4b40-a012-a97f920c7d70"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/LevKiselev/TestArcadeGame.git&quot;,
+    &quot;accountId&quot;: &quot;6a287ddb-c9a2-4b40-a012-a97f920c7d70&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
@@ -52,11 +54,17 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
+    "last_opened_file_path": "D:/py/TestArcadeGame/maps",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\py\TestArcadeGame\maps" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="TestArcadeGame" />
@@ -67,8 +75,8 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13 (TestArcadeGame)" />
-      <option name="WORKING_DIRECTORY" value="D:\Python_code\TestArcadeGame" />
+      <option name="SDK_NAME" value="Python 3.11" />
+      <option name="WORKING_DIRECTORY" value="D:\py\TestArcadeGame" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
