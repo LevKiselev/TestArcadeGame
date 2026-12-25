@@ -1,5 +1,6 @@
 import arcade
 from pyglet.graphics import Batch
+from arcade import particles
 from sprites import Player, Gold, PlayerState
 from start_view import StartView
 from finish_view import FinishView
@@ -20,9 +21,12 @@ JUMP_IMPULSE = 1500  # Δv = импульс / масса = 900 пикс/с вв�
 MAX_H_VEL = 400
 MAX_V_VEL = 2000
 LADDER_CLIMB_SPEED = 200  # скорость движения по лестнице
-BOX_FALL_SPEED = 700   # px/s — порог разбивания ящика
+BOX_FALL_SPEED = 700  # px/s — порог разбивания ящика
 COIN_SCORE = 10
 MAX_LEVEL = 2
+# текстуры для взрыва
+EXPLOSION_TEXTURES = tuple(arcade.make_soft_circle_texture(48, color)
+                           for color in (arcade.color.YELLOW, arcade.color.ORANGE, arcade.color.RED))
 
 
 class GameView(arcade.View):
@@ -41,14 +45,15 @@ class GameView(arcade.View):
         self.down_pressed = False
         self.on_ladder_prev = False
         self.batch = Batch()
+        self.emitters = []
         self.level = 1
 
     def setup(self):
 
-        self.score_text = arcade.Text(f"Счет: {self.score}", 300, 20,
-                                      arcade.color.WHITE, font_size=20, anchor_x="center", batch=self.batch)
-        self.level_text = arcade.Text(f"Уровень: {self.level}", 100, 20,
-                                      arcade.color.WHITE, font_size=20, anchor_x="center", batch=self.batch)
+        self.score_text = arcade.Text(f"Счет: {self.score}", 300, SCREEN_HEIGHT - 30,
+                                      arcade.color.WHITE, font_size=20, anchor_x="left", batch=self.batch)
+        self.level_text = arcade.Text(f"Уровень: {self.level}", 100, SCREEN_HEIGHT - 30,
+                                      arcade.color.WHITE, font_size=20, anchor_x="left", batch=self.batch)
 
         map_name = f"maps/Level_{self.level:02d}.tmx"
         tile_map = arcade.load_tilemap(map_name, scaling=TILE_SCALING)
@@ -135,6 +140,7 @@ class GameView(arcade.View):
                 body_type=arcade.PymunkPhysicsEngine.DYNAMIC,
             )
         self.boxes_to_break = []
+        self.emitters = []
         for other in ("wall", "platform"):
             self.physics_engine.add_collision_handler("box", other, begin_handler=self.on_box_impact)
 
@@ -159,6 +165,7 @@ class GameView(arcade.View):
         else:
             self.door = None
 
+    # Добавление упавшего ящика в список для удаления при условии достаточной скорости падения
     def on_box_impact(self, sprite_a, sprite_b, arbiter, space, data):
         box = sprite_a if sprite_a in self.boxes else sprite_b
         vy = self.physics_engine.get_physics_object(box).body.velocity.y
@@ -166,23 +173,36 @@ class GameView(arcade.View):
             self.boxes_to_break.append(box)
         return True
 
+    # Создание монеты на месте разбитого ящика
     def spawn_coin_from_box(self, box):
         coin = Gold(box.center_x, box.center_y)
         self.scene["coins"].append(coin)
-        # если монеты у вас ловятся хендлером "player"/"coin" — добавьте и в движок:
-        # self.physics_engine.add_sprite(coin, collision_type="coin", body_type=arcade.PymunkPhysicsEngine.STATIC)
 
-
-    def draw_menu(self):
-        arcade.draw_rect_filled(arcade.rect.LBWH(0, 0, SCREEN_WIDTH, 50), (100, 0, 255, 50))
-        self.batch.draw()
+    # Создание взрыва
+    def spawn_explosion(self, x, y):
+        emitter = particles.make_burst_emitter(
+            center_xy=(x, y),
+            filenames_and_textures=EXPLOSION_TEXTURES,
+            particle_count=40,
+            particle_speed=8.0,
+            particle_lifetime_min=0.25,
+            particle_lifetime_max=0.7,
+            particle_scale=0.35,
+            fade_particles=True,  # частицы гаснут к концу жизни — FadeParticle
+        )
+        self.emitters.append(emitter)
 
     def on_draw(self):
         self.clear()
+        # Основаная сцена
         with self.camera.activate():
             self.scene.draw()
+            for e in self.emitters:
+                e.draw()
+        # Строка статуса
         with self.camera_gui.activate():
-            self.draw_menu()
+            arcade.draw_rect_filled(arcade.rect.LBWH(0, SCREEN_HEIGHT - 50, SCREEN_WIDTH, 50), (100, 0, 255, 50))
+            self.batch.draw()
 
     def on_key_press(self, key, modifiers):
         if key == arcade.key.LEFT:
@@ -275,15 +295,21 @@ class GameView(arcade.View):
             self.player.pymunk.gravity = (0, -GRAVITY)
             self.on_ladder_prev = False
 
-
         self.physics_engine.step()
         self.scene.update_animation(delta_time)
 
+        # Замена разбитых ящиков на монеты
         if self.boxes_to_break:
             for box in self.boxes_to_break:
+                self.spawn_explosion(box.center_x, box.center_y)  #  взрыв
                 self.spawn_coin_from_box(box)
-                box.remove_from_sprite_lists()  # снимает и со списка, и с движка
+                box.remove_from_sprite_lists()
             self.boxes_to_break.clear()
+
+        # update взрывов
+        for e in self.emitters:
+            e.update(delta_time)
+        self.emitters = [e for e in self.emitters if not e.can_reap()]
 
         # --- Сбор монет ---
         for coin in arcade.check_for_collision_with_list(self.player, self.scene["coins"]):
