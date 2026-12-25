@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="cosmetic fix">
+    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="gui slide fix">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -206,7 +206,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798187762912</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="gui slide fix">
+      <option name="closed" value="true" />
+      <created>1798200756897</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1798200756897</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -247,7 +255,8 @@
     <MESSAGE value="break boxes add" />
     <MESSAGE value="explosion add" />
     <MESSAGE value="cosmetic fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="cosmetic fix" />
+    <MESSAGE value="gui slide fix" />
+    <option name="LAST_COMMIT_MESSAGE" value="gui slide fix" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/TestArcadeGame$main.coverage" NAME="main Coverage Results" MODIFIED="1798054768217" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="D:\Python_code\TestArcadeGame" />

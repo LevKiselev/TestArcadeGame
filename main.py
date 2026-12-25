@@ -1,7 +1,5 @@
 import arcade
 import random
-
-from arcade import camera
 from pyglet.graphics import Batch
 from arcade.particles import FadeParticle, Emitter, EmitBurst
 from sprites import Player, Gold, PlayerState
@@ -52,14 +50,6 @@ class GameView(arcade.View):
         self.level = 1
 
     def setup(self):
-
-        self.score_text = arcade.Text(f"Счет: {self.score}", 20, self.height - 10,
-                                      arcade.color.WHITE, font_size=20,
-                                      anchor_x="left", anchor_y="top", batch=self.batch)
-        self.level_text = arcade.Text(f"Уровень: {self.level}", 200, self.height - 10,
-                                      arcade.color.WHITE, font_size=20,
-                                      anchor_x="left", anchor_y="top", batch=self.batch)
-
         map_name = f"maps/Level_{self.level:02d}.tmx"
         self.tile_map = arcade.load_tilemap(map_name, scaling=TILE_SCALING)
         self.scene = arcade.Scene.from_tilemap(self.tile_map)
@@ -78,18 +68,6 @@ class GameView(arcade.View):
 
         # Вычисляем границы движения камеры (чтобы не выходить за карту)
         self.compute_camera_bounds(self.tile_map)
-        # map_w = tile_map.width * tile_map.tile_width * TILE_SCALING
-        # map_h = tile_map.height * tile_map.tile_height * TILE_SCALING
-        # half_w, half_h = self.width / 2, self.height / 2
-        # if map_w <= self.width:  # карта уже окна — просто центрируем
-        #     left = right = map_w / 2
-        # else:
-        #     left, right = half_w, map_w - half_w
-        # if map_h <= self.height:
-        #     bottom = top = map_h / 2
-        # else:
-        #     bottom, top = half_h, map_h - half_h
-        # self.camera_bounds = arcade.LRBT(left, right, bottom, top)
 
         # --- игрок ---
         self.player = Player()
@@ -100,6 +78,17 @@ class GameView(arcade.View):
         else:
             self.player.center_x, self.player.center_y = 100, 200
         self.scene.add_sprite("Player", self.player)
+
+        self.score_text = arcade.Text(f"Счет: {self.score}", 20, self.height - 10,
+                                      arcade.color.WHITE, font_size=20,
+                                      anchor_x="left", anchor_y="top", batch=self.batch)
+        self.level_text = arcade.Text(f"Уровень: {self.level}", 200, self.height - 10,
+                                      arcade.color.WHITE, font_size=20,
+                                      anchor_x="left", anchor_y="top", batch=self.batch)
+        self.health_text = arcade.Text(f"Здоровье: {self.player.health}", 400, self.height - 10,
+                                      arcade.color.WHITE, font_size=20,
+                                      anchor_x="left", anchor_y="top", batch=self.batch)
+
 
         # --- физический движок: ОДИН на весь мир ---
         # ось Y у Pymunk направлена вверх, поэтому гравитация — минус.
@@ -218,16 +207,16 @@ class GameView(arcade.View):
                 mutation_callback=gravity_drag,
             ),
         )
-
         self.emitters.append(emitter)
 
+    # Вызывается при ресайзе окна
     def on_resize(self, width: float, height: float):
         self.camera.match_window()  # вьюпорт + проекция под новый размер
         self.camera_gui.match_window(position=True)
         self.compute_camera_bounds(self.tile_map)
         self.score_text.y = self.height - 10
         self.level_text.y = self.height - 10
-        print(self.height, self.width)
+        self.health_text.y = self.height - 10
 
     def on_draw(self):
         self.clear()
@@ -238,7 +227,7 @@ class GameView(arcade.View):
                 e.draw()
         # Строка статуса
         with self.camera_gui.activate():
-            arcade.draw_rect_filled(arcade.rect.LBWH(0, self.height - 50, self.width, 50), (0, 255, 100, 100))
+            arcade.draw_rect_filled(arcade.rect.LBWH(0, self.height - 50, self.width, 50), (0, 100, 40, 150))
             self.batch.draw()
 
     def on_key_press(self, key, modifiers):
@@ -284,18 +273,17 @@ class GameView(arcade.View):
 
         on_ladder = bool(arcade.check_for_collision_with_list(self.player, self.scene["ladders"]))
 
-        if on_ladder and (self.up_pressed or self.down_pressed):
+        if on_ladder and (self.up_pressed or self.down_pressed):  # Если карабкается по лестнице
             self.player.set_state(PlayerState.CLIMB)
-        elif direction != 0:
+        elif direction != 0:  # Если идет
             self.player.is_walking = True
             self.player.set_state(PlayerState.WALK)
-
             # Поворачиваем спрайт в направлении движения
             if direction < 0:  # влево
                 self.player.scale_x = -abs(self.player.scale_x)
             else:  # вправо
                 self.player.scale_x = abs(self.player.scale_x)
-        else:
+        else:  # Если стоит
             self.player.set_state(PlayerState.IDLE)
             self.player.is_walking = False
 
@@ -360,6 +348,7 @@ class GameView(arcade.View):
         if self.door and self.door.visible:
             if arcade.check_for_collision(self.player, self.door):
                 self.next_level()
+
         # --- Камера ---
         self.camera.position = arcade.math.lerp_2d(
             self.camera.position, (self.player.center_x, self.player.center_y), 0.1)
