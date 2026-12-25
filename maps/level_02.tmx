@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="70" tileheight="70" infinite="0" nextlayerid="10" nextobjectid="5">
- <tileset firstgid="1" source="../tiles_spritesheet.tsx"/>
+ <tileset firstgid="1" source="../assets/Base pack/Tiles/tiles_spritesheet.tsx"/>
  <layer id="1" name="walls" width="30" height="20">
   <data encoding="base64" compression="zlib">
    eJxjYBgFwxkYDZCdo/aSBxqBOAYNZ5JhL8wcXHopAcMhnEftpa29sPTHwEB8OhzK/iXX3gY8cqSYQwpoIGAvMeaRE2aU2mtEpDps9mYMEAYAZ/wbSQ==

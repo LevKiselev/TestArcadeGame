@@ -1,6 +1,7 @@
 import arcade
+import random
 from pyglet.graphics import Batch
-from arcade import particles
+from arcade.particles import FadeParticle, Emitter, EmitBurst
 from sprites import Player, Gold, PlayerState
 from start_view import StartView
 from finish_view import FinishView
@@ -25,7 +26,7 @@ BOX_FALL_SPEED = 700  # px/s — порог разбивания ящика
 COIN_SCORE = 10
 MAX_LEVEL = 2
 # текстуры для взрыва
-EXPLOSION_TEXTURES = tuple(arcade.make_soft_circle_texture(48, color)
+EXPLOSION_TEXTURES = tuple(arcade.make_soft_circle_texture(30, color)
                            for color in (arcade.color.YELLOW, arcade.color.ORANGE, arcade.color.RED))
 
 
@@ -180,16 +181,24 @@ class GameView(arcade.View):
 
     # Создание взрыва
     def spawn_explosion(self, x, y):
-        emitter = particles.make_burst_emitter(
+        def gravity_drag(p):  # для искр: чуть вниз и затухание скорости
+            p.change_y += -0.1
+            p.change_x *= 0.92
+            p.change_y *= 0.92
+
+        emitter = Emitter(
             center_xy=(x, y),
-            filenames_and_textures=EXPLOSION_TEXTURES,
-            particle_count=40,
-            particle_speed=8.0,
-            particle_lifetime_min=0.25,
-            particle_lifetime_max=0.7,
-            particle_scale=0.35,
-            fade_particles=True,  # частицы гаснут к концу жизни — FadeParticle
+            emit_controller=EmitBurst(80),
+            particle_factory=lambda e: FadeParticle(
+                filename_or_texture=random.choice(EXPLOSION_TEXTURES),
+                change_xy=arcade.math.rand_in_circle((0.0, 0.0), 9.0),
+                lifetime=random.uniform(0.5, 1.1),
+                start_alpha=255, end_alpha=0,
+                scale=random.uniform(0.35, 0.6),
+                mutation_callback=gravity_drag,
+            ),
         )
+
         self.emitters.append(emitter)
 
     def on_draw(self):
