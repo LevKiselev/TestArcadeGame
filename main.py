@@ -20,6 +20,7 @@ JUMP_IMPULSE = 1500  # Δv = импульс / масса = 900 пикс/с вв�
 MAX_H_VEL = 400
 MAX_V_VEL = 2000
 LADDER_CLIMB_SPEED = 200  # скорость движения по лестнице
+BOX_FALL_SPEED = 700   # px/s — порог разбивания ящика
 COIN_SCORE = 10
 MAX_LEVEL = 2
 
@@ -125,14 +126,17 @@ class GameView(arcade.View):
         )
 
         # ящики — объекты с гравитацией
-        boxes = self.scene.get_sprite_list("boxes")
-        if len(boxes):
+        self.boxes = self.scene.get_sprite_list("boxes")
+        if len(self.boxes):
             self.physics_engine.add_sprite_list(
-                boxes,
+                self.boxes,
                 mass=1.0, friction=0.6,
                 collision_type="box",
                 body_type=arcade.PymunkPhysicsEngine.DYNAMIC,
             )
+        self.boxes_to_break = []
+        for other in ("wall", "platform"):
+            self.physics_engine.add_collision_handler("box", other, begin_handler=self.on_box_impact)
 
         # оживляем монеты
         coin_sprites = self.scene.get_sprite_list("coins")
@@ -154,6 +158,20 @@ class GameView(arcade.View):
             self.door.visible = False  # ← спрятана до сбора монет
         else:
             self.door = None
+
+    def on_box_impact(self, sprite_a, sprite_b, arbiter, space, data):
+        box = sprite_a if sprite_a in self.boxes else sprite_b
+        vy = self.physics_engine.get_physics_object(box).body.velocity.y
+        if vy < -BOX_FALL_SPEED and box not in self.boxes_to_break:
+            self.boxes_to_break.append(box)
+        return True
+
+    def spawn_coin_from_box(self, box):
+        coin = Gold(box.center_x, box.center_y)
+        self.scene["coins"].append(coin)
+        # если монеты у вас ловятся хендлером "player"/"coin" — добавьте и в движок:
+        # self.physics_engine.add_sprite(coin, collision_type="coin", body_type=arcade.PymunkPhysicsEngine.STATIC)
+
 
     def draw_menu(self):
         arcade.draw_rect_filled(arcade.rect.LBWH(0, 0, SCREEN_WIDTH, 50), (100, 0, 255, 50))
@@ -257,8 +275,15 @@ class GameView(arcade.View):
             self.player.pymunk.gravity = (0, -GRAVITY)
             self.on_ladder_prev = False
 
+
         self.physics_engine.step()
         self.scene.update_animation(delta_time)
+
+        if self.boxes_to_break:
+            for box in self.boxes_to_break:
+                self.spawn_coin_from_box(box)
+                box.remove_from_sprite_lists()  # снимает и со списка, и с движка
+            self.boxes_to_break.clear()
 
         # --- Сбор монет ---
         for coin in arcade.check_for_collision_with_list(self.player, self.scene["coins"]):
