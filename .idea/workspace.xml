@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="explosion add">
+    <list default="true" id="c5a8c737-70f2-4360-9d7c-36b418ce55c6" name="Changes" comment="cosmetic fix">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/level_01.tmx" beforeDir="false" afterPath="$PROJECT_DIR$/maps/level_01.tmx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/level_02.tmx" beforeDir="false" afterPath="$PROJECT_DIR$/maps/level_02.tmx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tiles_spritesheet.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/assets/Base pack/Tiles/tiles_spritesheet.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -201,7 +198,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798185438765</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="cosmetic fix">
+      <option name="closed" value="true" />
+      <created>1798187762912</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1798187762912</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,7 +246,8 @@
     <MESSAGE value="level2 fix" />
     <MESSAGE value="break boxes add" />
     <MESSAGE value="explosion add" />
-    <option name="LAST_COMMIT_MESSAGE" value="explosion add" />
+    <MESSAGE value="cosmetic fix" />
+    <option name="LAST_COMMIT_MESSAGE" value="cosmetic fix" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/TestArcadeGame$main.coverage" NAME="main Coverage Results" MODIFIED="1798054768217" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="D:\Python_code\TestArcadeGame" />

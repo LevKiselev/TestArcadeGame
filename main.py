@@ -1,5 +1,7 @@
 import arcade
 import random
+
+from arcade import camera
 from pyglet.graphics import Batch
 from arcade.particles import FadeParticle, Emitter, EmitBurst
 from sprites import Player, Gold, PlayerState
@@ -51,17 +53,19 @@ class GameView(arcade.View):
 
     def setup(self):
 
-        self.score_text = arcade.Text(f"Счет: {self.score}", 300, SCREEN_HEIGHT - 30,
-                                      arcade.color.WHITE, font_size=20, anchor_x="left", batch=self.batch)
-        self.level_text = arcade.Text(f"Уровень: {self.level}", 100, SCREEN_HEIGHT - 30,
-                                      arcade.color.WHITE, font_size=20, anchor_x="left", batch=self.batch)
+        self.score_text = arcade.Text(f"Счет: {self.score}", 20, self.height - 10,
+                                      arcade.color.WHITE, font_size=20,
+                                      anchor_x="left", anchor_y="top", batch=self.batch)
+        self.level_text = arcade.Text(f"Уровень: {self.level}", 200, self.height - 10,
+                                      arcade.color.WHITE, font_size=20,
+                                      anchor_x="left", anchor_y="top", batch=self.batch)
 
         map_name = f"maps/Level_{self.level:02d}.tmx"
-        tile_map = arcade.load_tilemap(map_name, scaling=TILE_SCALING)
-        self.scene = arcade.Scene.from_tilemap(tile_map)
+        self.tile_map = arcade.load_tilemap(map_name, scaling=TILE_SCALING)
+        self.scene = arcade.Scene.from_tilemap(self.tile_map)
 
         # --- движущиеся платформы ---
-        self.platforms = tile_map.sprite_lists.get("platforms", arcade.SpriteList())
+        self.platforms = self.tile_map.sprite_lists.get("platforms", arcade.SpriteList())
         for plat in self.platforms:
             props = plat.properties
             plat.change_x = props.get("change_x", 0)
@@ -73,23 +77,24 @@ class GameView(arcade.View):
             plat.direction = 1
 
         # Вычисляем границы движения камеры (чтобы не выходить за карту)
-        map_w = tile_map.width * tile_map.tile_width * TILE_SCALING
-        map_h = tile_map.height * tile_map.tile_height * TILE_SCALING
-        half_w, half_h = self.width / 2, self.height / 2
-        if map_w <= self.width:  # карта уже окна — просто центрируем
-            left = right = map_w / 2
-        else:
-            left, right = half_w, map_w - half_w
-        if map_h <= self.height:
-            bottom = top = map_h / 2
-        else:
-            bottom, top = half_h, map_h - half_h
-        self.camera_bounds = arcade.LRBT(left, right, bottom, top)
+        self.compute_camera_bounds(self.tile_map)
+        # map_w = tile_map.width * tile_map.tile_width * TILE_SCALING
+        # map_h = tile_map.height * tile_map.tile_height * TILE_SCALING
+        # half_w, half_h = self.width / 2, self.height / 2
+        # if map_w <= self.width:  # карта уже окна — просто центрируем
+        #     left = right = map_w / 2
+        # else:
+        #     left, right = half_w, map_w - half_w
+        # if map_h <= self.height:
+        #     bottom = top = map_h / 2
+        # else:
+        #     bottom, top = half_h, map_h - half_h
+        # self.camera_bounds = arcade.LRBT(left, right, bottom, top)
 
         # --- игрок ---
         self.player = Player()
         # спавн из объектного слоя, как раньше
-        spawn = tile_map.object_lists.get("Player Spawn", [])
+        spawn = self.tile_map.object_lists.get("Player Spawn", [])
         if spawn:
             self.player.center_x, self.player.center_y = spawn[0].shape
         else:
@@ -166,6 +171,21 @@ class GameView(arcade.View):
         else:
             self.door = None
 
+    # Вычисляем границы движения камеры (чтобы не выходить за карту)
+    def compute_camera_bounds(self, tile_map):
+        map_w = tile_map.width * tile_map.tile_width * TILE_SCALING
+        map_h = tile_map.height * tile_map.tile_height * TILE_SCALING
+        half_w, half_h = self.width / 2, self.height / 2
+        if map_w <= self.width:
+            left = right = map_w / 2
+        else:
+            left, right = half_w, map_w - half_w
+        if map_h <= self.height:
+            bottom = top = map_h / 2
+        else:
+            bottom, top = half_h, map_h - half_h
+        self.camera_bounds = arcade.LRBT(left, right, bottom, top)
+
     # Добавление упавшего ящика в список для удаления при условии достаточной скорости падения
     def on_box_impact(self, sprite_a, sprite_b, arbiter, space, data):
         box = sprite_a if sprite_a in self.boxes else sprite_b
@@ -201,6 +221,14 @@ class GameView(arcade.View):
 
         self.emitters.append(emitter)
 
+    def on_resize(self, width: float, height: float):
+        self.camera.match_window()  # вьюпорт + проекция под новый размер
+        self.camera_gui.match_window(position=True)
+        self.compute_camera_bounds(self.tile_map)
+        self.score_text.y = self.height - 10
+        self.level_text.y = self.height - 10
+        print(self.height, self.width)
+
     def on_draw(self):
         self.clear()
         # Основаная сцена
@@ -210,7 +238,7 @@ class GameView(arcade.View):
                 e.draw()
         # Строка статуса
         with self.camera_gui.activate():
-            arcade.draw_rect_filled(arcade.rect.LBWH(0, SCREEN_HEIGHT - 50, SCREEN_WIDTH, 50), (100, 0, 255, 50))
+            arcade.draw_rect_filled(arcade.rect.LBWH(0, self.height - 50, self.width, 50), (0, 255, 100, 100))
             self.batch.draw()
 
     def on_key_press(self, key, modifiers):
